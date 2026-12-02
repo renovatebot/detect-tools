@@ -44,7 +44,7 @@ jobs:
       MISE_EXEC_AUTO_INSTALL: 'false'
 
     steps:
-      - uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+      - uses: containerbase/internal-tools/setup@v5.5.5
         with:
           save-cache: true
 
@@ -55,7 +55,7 @@ jobs:
       - run: pnpm oxfmt
 
       - name: Install the workflow linters
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@v5.5.0
         with:
           install_args: jactionlint shellcheck zizmor
 
@@ -93,7 +93,7 @@ jobs:
       coverage: ${{ matrix.os == 'ubuntu' && matrix.node == 24 }}
 
     steps:
-      - uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+      - uses: containerbase/internal-tools/setup@v5.5.5
         with:
           save-cache: true
           node-version: ${{ matrix.node }}
@@ -104,7 +104,7 @@ jobs:
 
       - name: Codecov test results
         if: github.event_name != 'merge_group' && !cancelled()
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@v7.1.1
         with:
           use_oidc: true
           report_type: test_results
@@ -112,7 +112,7 @@ jobs:
 
       - name: Codecov coverage results
         if: github.event_name != 'merge_group' && env.coverage == 'true'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@v7.1.1
         with:
           use_oidc: true
           flags: node${{ matrix.node }}-${{ runner.os }}
@@ -153,14 +153,14 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false # semantic-release pushes with its own token
           fetch-depth: 0 # zero stands for full checkout, which is required for semantic-release
           filter: blob:none # we don't need all blobs, only the full tree
           show-progress: false
 
-      - uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+      - uses: containerbase/internal-tools/setup@v5.5.5
         with:
           checkout: false
 
